@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>市场监控与日报 · SoSoValue API 教程</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101113;--card:#1a1c20;--line:#30333a;--text:#f4f4f5;--muted:#a8abb4;--accent:#ff764f}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 system-ui,sans-serif}
+    main{max-width:1240px;margin:0 auto;padding:48px 28px}h1{font-size:36px;line-height:1.2;letter-spacing:-1px;margin:14px 0}
+    h2{font-size:26px;margin:0}h3{font-size:15px;margin-top:32px}.eyebrow{font-size:12px;letter-spacing:2px;color:var(--accent)}
+    .muted,small{color:var(--muted)}small{display:block;font-size:12px;overflow-wrap:anywhere}.badge{display:inline-block;padding:4px 12px;border:1px solid var(--accent);border-radius:20px;color:var(--accent)}
+    nav{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}nav a{border:1px solid var(--line);border-radius:8px;padding:9px 14px;text-decoration:none}
+    a{color:inherit}a:hover{color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    article{padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--card);min-width:0;overflow-wrap:anywhere}
+    article header{display:flex;align-items:center;justify-content:space-between;gap:16px}.price{font-size:34px;font-weight:650;margin-top:22px}
+    .price span{display:block;font-size:14px;font-weight:400;color:var(--muted)}.flow{display:grid;grid-template-columns:82px minmax(20px,1fr) 130px;gap:12px;align-items:center;margin:12px 0;font-size:12px}
+    .flow b{text-align:right;font-weight:500}.track{background:#292c32;height:10px;border-radius:3px}.track i{display:block;height:10px;border-radius:3px}
+    .positive{background:#6bc7a7}.negative{background:#ec8b88}.error{border-left:3px solid #ec8b88;padding:10px 14px;color:#ffb2ac}
+    ul{padding-left:18px}li{padding:10px 0}li a{text-decoration:none}footer{border-top:1px solid var(--line);margin-top:32px;padding-top:20px;color:var(--muted);font-size:12px}
+    @media(max-width:800px){.grid{grid-template-columns:1fr}main{padding:28px 16px}h1{font-size:30px}article{padding:20px}.price{font-size:30px}.flow{grid-template-columns:78px minmax(16px,1fr) 115px;gap:8px}article header{align-items:flex-start}}
+  </style>
+</head>
+<body><main>
+  <div class="eyebrow">SOSOVALUE / BUILD WITH API</div>
+  <h1>市场监控与日报</h1>
+  <p class="muted">把 BTC / ETH 行情、美国现货 ETF 资金流和相关新闻放到同一个工作台。</p>
+  <p><span class="badge">{{BANNER}}</span></p>
+  <small>采集时间 {{TIME}} · 行情单位 USD，涨跌幅为 24 小时变化。</small>
+  <nav><a href="/">刷新 · 60 秒缓存</a><a href="/report.md">下载 Markdown 简报</a><a href="/snapshot.json">查看采集 JSON</a></nav>
+  <section class="grid">{{CONTENT}}</section>
+  <footer>数据来源：SoSoValue Open API。API Key 仅由本机 Python 服务读取。页面不会自动轮询；刷新、下载报告与查看 JSON 共享 60 秒缓存。采集时间表示本次请求时间，不代表所有数据源同时更新。Free 用户对外展示时，请按平台要求署名并链接 <a href="https://sosovalue.com">SoSoValue</a>。</footer>
+</main></body>
+</html>
