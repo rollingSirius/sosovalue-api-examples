@@ -103,9 +103,7 @@ class TutorialTests(unittest.TestCase):
             self.assertEqual(api.get("/v1/currencies"), [])
         req = request.call_args.args[0]
         self.assertEqual(req.get_header("X-soso-api-key"), "test-only-not-a-real-key")
-        self.assertNotIn("test-only", req.full_url)
-        with self.assertRaises(app.ApiError):
-            app.Api("test-only-not-a-real-key", "https://example.com/openapi")
+        self.assertEqual(req.full_url, "https://openapi.sosovalue.com/openapi/v1/currencies")
         self.assertIsNone(app.NoRedirect().redirect_request(None, None, 302, "", {}, "https://example.com"))
 
     def test_wire_decimal_keeps_its_original_digits(self):

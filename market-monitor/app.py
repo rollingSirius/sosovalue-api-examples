@@ -31,19 +31,14 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 class Api:
-    def __init__(self, key, base_url=BASE_URL):
+    def __init__(self, key):
         if not key:
             raise ApiError("请设置 SOSOVALUE_API_KEY，或使用 --demo 查看离线演示。")
-        if base_url.rstrip("/") not in (
-            BASE_URL, "https://preview-openapi.sosovalue.com/openapi"
-        ):
-            raise ApiError("SOSOVALUE_BASE_URL 仅支持正式或 preview 开放平台地址。")
         self.key = key
-        self.base_url = base_url.rstrip("/")
         self.opener = build_opener(NoRedirect())
 
     def get(self, path, params=None):
-        url = self.base_url + path
+        url = BASE_URL + path
         if params:
             url += "?" + urlencode(params)
         request = Request(url, headers={
@@ -342,7 +337,7 @@ def main():
     parser.add_argument("--report", type=Path, help="生成 Markdown 报告后退出，不启动网页")
     args = parser.parse_args()
     try:
-        api = None if args.demo else Api(os.getenv("SOSOVALUE_API_KEY"), os.getenv("SOSOVALUE_BASE_URL", BASE_URL))
+        api = None if args.demo else Api(os.getenv("SOSOVALUE_API_KEY"))
         monitor = Monitor(api, demo=args.demo)
         if args.report:
             snapshot = monitor.snapshot()

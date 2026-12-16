@@ -42,13 +42,7 @@ py -3 app.py
 
 页面会标注“实时 API”。Key 只由 Python 进程读取，不写到网页、JSON、Markdown、日志或仓库。示例不自动加载 `.env`；不要把真实 Key 填进 `index.html` 或提交到 GitHub。
 
-默认地址：`https://openapi.sosovalue.com/openapi`。如需联调，可设置：
-
-```bash
-export SOSOVALUE_BASE_URL="https://preview-openapi.sosovalue.com/openapi"
-```
-
-使用对应环境有效的个人 Key。恢复正式地址时，执行 `unset SOSOVALUE_BASE_URL` 后重启进程。
+实时模式只请求生产地址 `https://openapi.sosovalue.com/openapi`。
 
 ## 3. 数据怎么流进系统
 
