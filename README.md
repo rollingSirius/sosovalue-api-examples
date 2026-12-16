@@ -1,16 +1,20 @@
-# 用 SoSoValue API / MCP 做一个实际系统
+# SoSoValue API & MCP Examples
 
-从一个可运行的“市场监控与日报系统”开始。它覆盖三个常见需求：
+**English** · [简体中文](README.zh-CN.md) · [API reference](https://sosovalue.com/en/developer/docs) · [Get an API key](https://sosovalue.com/en/developer/console/keys)
 
-| 场景 | 做出来是什么 | 使用的数据 |
+Track BTC and ETH prices, compare US spot ETF flows, and read recent headlines for each asset. Run a local dashboard with Python or ask an AI client to build a market brief using the Model Context Protocol (MCP).
+
+## Choose a tutorial
+
+| What you want to do | Start here | What you need |
 | --- | --- | --- |
-| ETF 资金流监控 | BTC / ETH 价格卡片、美国现货 ETF 最近交易日资金流、区间合计 | 币种字典、行情快照、ETF 汇总历史 |
-| 自选资产新闻追踪 | BTC / ETH 最近 24 小时的相关新闻，保留新闻 ID、发布时间和原文入口 | 新闻的 `currency_id`、分类、语言和时间范围筛选 |
-| 市场日报助手 | 同一批数据导出 Markdown 简报，或交给 MCP 客户端里的 AI 生成带来源的日报 | 上面三类数据及对应 MCP 工具 |
+| Explore prices, ETF flows, and news in a browser | [Build a market monitor](market-monitor/README.md) | Python 3.11+ |
+| Inspect a JSON snapshot or export a Markdown brief | [Export a report](market-monitor/README.md#export-a-report) | Python 3.11+ |
+| Ask an AI client for a brief with dates and source links | [Create a market brief with MCP](market-monitor/MCP-REPORT.md) | An MCP client with OAuth and a SoSoValue API key |
 
-## 先把系统跑起来
+## Run the offline demo
 
-进入 [market-monitor](market-monitor/README.md)，只需 Python 3.11+，不用安装前端依赖、配置数据库或启动 MCP 服务。
+Run the monitor with fictional data using only the Python standard library. You can try it without an API key.
 
 ```bash
 git clone https://github.com/sosovalue-open/sosovalue-api-examples.git
@@ -18,19 +22,24 @@ cd sosovalue-api-examples/market-monitor
 python3 app.py --demo
 ```
 
-打开 <http://127.0.0.1:8080>。演示模式会明确标注“全部数据为虚构样例”；接入个人 API Key 后，才会请求真实数据。
+Open [the dashboard](http://127.0.0.1:8080/) and compare the two asset cards. The dashboard and exported brief use Simplified Chinese. Open [the JSON snapshot](http://127.0.0.1:8080/snapshot.json) to inspect the underlying fields.
 
-- [API 教程：从接口到监控页面与 Markdown 简报](market-monitor/README.md)
-- [MCP 教程：让 AI 查询数据并生成带来源的市场日报](market-monitor/MCP-REPORT.md)
+Look at the final row of the ETF chart. Its flow is missing, so the dashboard shows `—` for both that day and the period total. The [API walkthrough](market-monitor/README.md#read-the-results) explains how to handle missing values.
 
-示例是独立的本机应用，不修改 MCP 服务或开放平台后端。它没有交易、真实邮件发送、后台推送或自动扣款逻辑。
+On Windows, use `py -3` in place of `python3`. Press **Ctrl+C** to stop the server.
 
-## 读完后可以扩展什么
+## Use live data
 
-下面是基于这个案例继续开发的方向，**尚未在示例中实现**：
+- **Open API** · [Set your API key locally](market-monitor/README.md#connect-to-the-open-api) and run the monitor without `--demo`. A fresh BTC and ETH snapshot makes up to seven API requests.
+- **MCP** · Connect your client to `https://mcp.sosovalue.com/mcp` and follow the [authorization steps and sample prompt](market-monitor/MCP-REPORT.md). You can skip the Python setup.
 
-- 把 ETF 每个交易日的结果存入自己的数据库，做多日资金流对比。
-- 在保存的新闻标题和正文上做关键词分类，并明确区分关键词命中与 AI 语义分类。
-- 给已确认的用户配置价格或资金流阈值，再接自己的通知渠道。
+Keep your API key out of source files, screenshots, issues, and AI prompts.
 
-历史返回总条次、新闻去重数、通知送达率都需要应用自己保存记录，不能从当前页数据倒推出过去的实际调用历史。
+## In progress
+
+- **News bot** — Follow news for a watchlist of assets.
+- **ETF flow alerts** — Get notified when ETF net flows cross a threshold.
+
+## Add an example
+
+Give each example its own directory. Include an English `README.md` with the use case, setup commands, expected output, and a way to test it. Use fictional data for demos and placeholders for credentials. Link the working example in the table above.
