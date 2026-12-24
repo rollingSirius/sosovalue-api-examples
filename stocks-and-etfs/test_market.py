@@ -1,8 +1,10 @@
+import getpass
 import io
 import json
 import os
 import sys
 import unittest
+import warnings
 from contextlib import redirect_stdout
 from datetime import date
 from unittest.mock import patch
@@ -79,9 +81,47 @@ class MarketTests(unittest.TestCase):
             render("ibit", [{"date": "2025-05-01"}])
 
     @patch.dict(os.environ, {}, clear=True)
-    def test_no_key_no_request(self):
+    @patch("market.sys.stdin.isatty", return_value=False)
+    @patch("market.getpass.getpass", side_effect=AssertionError("non-interactive prompt"))
+    def test_no_key_no_request(self, prompt, isatty):
         with self.assertRaises(market.RequestError):
             market.fetch(market.endpoint("quotes", CUTOFF))
+
+    @patch.dict(os.environ, {}, clear=True)
+    @patch("market.sys.stdin.isatty", return_value=True)
+    @patch("market.getpass.getpass", return_value="test-placeholder")
+    @patch("market.build_opener")
+    def test_first_live_request_uses_hidden_input(self, builder, prompt, isatty):
+        response = {"code": 0, "data": market.DEMO["quotes"]}
+        builder.return_value.open.return_value = io.BytesIO(json.dumps(response).encode())
+        with patch.object(sys, "argv", ["market.py", "quotes", "--live"]), redirect_stdout(io.StringIO()) as captured:
+            market.main()
+        prompt.assert_called_once()
+        builder.return_value.open.assert_called_once()
+        req = builder.return_value.open.call_args.args[0]
+        self.assertEqual(req.get_header("X-soso-api-key"), "test-placeholder")
+        self.assertNotIn("test-placeholder", captured.getvalue() + req.full_url)
+        self.assertNotIn("SOSO_API_KEY", os.environ)
+
+    @patch.dict(os.environ, {}, clear=True)
+    @patch("market.sys.stdin.isatty", return_value=True)
+    @patch("market.build_opener")
+    def test_no_request_if_prompt_would_echo_or_was_cancelled(self, builder, isatty):
+        def cannot_hide(_):
+            warnings.warn("terminal would echo", getpass.GetPassWarning)
+            self.fail("unsafe fallback")
+
+        for error in (cannot_hide, EOFError, KeyboardInterrupt):
+            with patch("market.getpass.getpass", side_effect=error), self.assertRaises(market.RequestError):
+                market.fetch(market.endpoint("quotes", CUTOFF))
+        builder.assert_not_called()
+
+    @patch.dict(os.environ, {"SOSOVALUE_API_KEY": "monitor-placeholder"}, clear=True)
+    @patch("market.getpass.getpass", side_effect=AssertionError("unexpected prompt"))
+    def test_existing_local_keys_take_precedence(self, prompt):
+        self.assertEqual(market.live_key(), "monitor-placeholder")
+        os.environ["SOSO_API_KEY"] = "stock-placeholder"
+        self.assertEqual(market.live_key(), "stock-placeholder")
 
     @patch.dict(os.environ, {"SOSO_API_KEY": "test-placeholder"}, clear=True)
     @patch("market.build_opener")

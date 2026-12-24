@@ -57,12 +57,20 @@ The fictional IBIT example keeps the newest null pending and preserves the previ
 
 ## Try one live request
 
-Get a key from the [developer platform](https://sosovalue.com/developer/docs?utm_source=github&utm_medium=referral&utm_campaign=stocks_etfs&utm_content=setup_en). Set `SOSO_API_KEY` in a private local environment. The script also accepts the market monitor's `SOSOVALUE_API_KEY` as a fallback. It sends the key only in the `x-soso-api-key` header. Never share the key or paste it into a URL, prompt, screenshot or issue.
+Open [API Keys](https://sosovalue.com/developer/console/keys?utm_source=github&utm_medium=referral&utm_campaign=stocks_etfs&utm_content=setup_en) and create a personal key. From `stocks-and-etfs/`, run the command below.
 
 ```sh
 python3 market.py quotes --live
 ```
 
-Each live invocation makes one GET and uses your account quota. A failure stops the script. It never substitutes demo observations. For Postman, import the [collection](SoSoValue.postman_collection.json) into a private workspace. Set a local environment variable named `SOSO_API_KEY` and send one request at a time. Adjust the financials cutoff before sending. The collection includes response checks and no saved responses.
+If neither `SOSO_API_KEY` nor `SOSOVALUE_API_KEY` is set, enter the key at the hidden terminal prompt. The script checks those local variables in that order. The second one also works with the market monitor. When running without a terminal, set one in a private environment.
+
+Expect a source credit, the request URL and one line per symbol. Each live command sends one GET with the key in the `x-soso-api-key` header. If the API reports an error, the script stops. For HTTP 401 check the key, for 403 check access and for 429 check the request rate and remaining quota. Keep credentials out of code, issues, screenshots and shared workspaces.
+
+### Try the same request in Postman
+
+1. Import [the collection](SoSoValue.postman_collection.json) into a private workspace and define a local `SOSO_API_KEY` value.
+2. Send **US stock quotes and overnight prices**. Check the response tests and look for warnings about missing symbols.
+3. For financials, the first request has no date filter. To test first disclosure, enter a covered date (`YYYY-MM-DD`) in **Params → known_as_of** and enable it. Inspect the response warnings before using the results in a backtest.
 
 Check [plan limits](https://sosovalue.com/developer/pricing), [source credit](https://sosovalue.com/developer/legal/attribution) and [API terms](https://sosovalue.com/developer/legal/terms) before using live data. Keep results private unless your usage rights permit sharing.

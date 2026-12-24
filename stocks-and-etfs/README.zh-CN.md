@@ -57,12 +57,20 @@ NVDA.US unavailable
 
 ## 使用个人密钥
 
-按[快速开始](https://sosovalue.com/zh/developer/docs?utm_source=github&utm_medium=referral&utm_campaign=stocks_etfs&utm_content=setup_zh)获取个人密钥，在本机私有环境设置 `SOSO_API_KEY`。脚本也兼容原市场面板的 `SOSOVALUE_API_KEY`。请求仅通过 `x-soso-api-key` 请求头携带密钥。不要将密钥写入链接、聊天、代码、截图或 Issue。
+在[密钥管理页](https://sosovalue.com/zh/developer/console/keys?utm_source=github&utm_medium=referral&utm_campaign=stocks_etfs&utm_content=setup_zh)创建个人密钥。进入 `stocks-and-etfs/` 目录后运行以下命令。
 
 ```sh
 python3 market.py quotes --live
 ```
 
-每次实时运行会消耗请求额度。执行失败就停止，不会用虚构数据填补。使用 Postman 时把[集合](SoSoValue.postman_collection.json)导入私有工作区，设置同名本地环境变量 `SOSO_API_KEY`，逐条发送。财报请求先修改查询截止日。集合包含响应检查，没有保存实际返回数据。
+程序依次读取本地环境变量 `SOSO_API_KEY` 和 `SOSOVALUE_API_KEY`。后者也能用于市场监控面板。两者均未配置时，在终端按提示输入密钥，输入不会回显。非交互环境请预先设置私有环境变量。
+
+成功后会看到数据来源、请求网址和每只股票的结果。每次实时运行发送一次 GET，密钥仅通过 `x-soso-api-key` 请求头提交。调用失败时程序停止。遇到 HTTP 401 请检查密钥，403 请检查访问权限，429 请检查请求频率和剩余额度。不要把密钥放进代码、公开讨论、截图或共享工作区。
+
+### 用 Postman 发送同一条请求
+
+1. 将[集合](SoSoValue.postman_collection.json)导入私有工作区，在本地设置 `SOSO_API_KEY`。
+2. 发送 **US stock quotes and overnight prices**，检查响应测试结果，以及是否有个别股票缺失的警告。
+3. 财报请求默认不限定披露日期。需要验证首次披露日时，在 **Params → known_as_of** 填入套餐覆盖的日期（`YYYY-MM-DD`）并勾选该参数。用于回测前请检查响应中的警告。
 
 使用真实数据前请核对[套餐权限](https://sosovalue.com/zh/developer/pricing)、[署名指南](https://sosovalue.com/zh/developer/legal/attribution)和[使用条款](https://sosovalue.com/zh/developer/legal/terms)。仅在取得相应权限后对外分享数据。

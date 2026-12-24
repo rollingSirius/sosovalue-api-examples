@@ -1,9 +1,11 @@
 """One read-only request per example. Run without --live to use fictional inputs."""
 
 import argparse
+import getpass
 import json
 import os
 import sys
+import warnings
 from datetime import date
 from decimal import Decimal
 from urllib.error import HTTPError, URLError
@@ -63,10 +65,23 @@ class RequestError(Exception):
     """A safe diagnostic without credentials or a response body."""
 
 
-def fetch(url):
+def live_key():
     key = (os.getenv("SOSO_API_KEY") or os.getenv("SOSOVALUE_API_KEY") or "").strip()
+    if not key and sys.stdin.isatty():
+        # Fail closed if the terminal cannot hide the input.
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", getpass.GetPassWarning)
+            try:
+                key = getpass.getpass("SoSoValue API key (hidden) ").strip()
+            except (getpass.GetPassWarning, EOFError, OSError, KeyboardInterrupt):
+                raise RequestError("Secure input unavailable or cancelled. No request sent.") from None
     if not key or not key.isascii() or not key.isprintable():
-        raise RequestError("Set a valid SOSO_API_KEY locally before using --live.")
+        raise RequestError("Set SOSO_API_KEY locally or run --live in a terminal. No request sent.")
+    return key
+
+
+def fetch(url):
+    key = live_key()
     request = Request(url, headers={"x-soso-api-key": key, "Accept": "application/json"})
     with build_opener(NoRedirect()).open(request, timeout=15) as response:
         body = json.load(response, parse_float=Decimal)
@@ -123,7 +138,7 @@ def rows(task, data, cutoff):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", choices=TASKS)
-    parser.add_argument("--live", action="store_true", help="Use one API request")
+    parser.add_argument("--live", action="store_true", help="Send one GET. Prompt privately if no key is set in a terminal.")
     parser.add_argument("--as-of", type=date.fromisoformat, help="Financials cutoff (YYYY-MM-DD)")
     args = parser.parse_args()
     if args.as_of and args.task != "financials":

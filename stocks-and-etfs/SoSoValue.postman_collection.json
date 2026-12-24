@@ -143,7 +143,7 @@
       }
     },
     {
-      "name": "AAPL quarterly income statements by disclosure date",
+      "name": "AAPL quarterly income statements with optional disclosure cutoff",
       "request": {
         "method": "GET",
         "header": [
@@ -154,7 +154,7 @@
           }
         ],
         "url": {
-          "raw": "https://openapi.sosovalue.com/openapi/v3/parties/AAPL.US/financials?statement=income&period=quarterly&known_as_of=2025-04-30",
+          "raw": "https://openapi.sosovalue.com/openapi/v3/parties/AAPL.US/financials?statement=income&period=quarterly",
           "protocol": "https",
           "host": [
             "openapi",
@@ -179,11 +179,13 @@
             },
             {
               "key": "known_as_of",
-              "value": "2025-04-30"
+              "value": "",
+              "disabled": true,
+              "description": "Optional. Enter a covered date in YYYY-MM-DD format before enabling this parameter."
             }
           ]
         },
-        "description": "Change known_as_of to a date covered by your plan. The filter checks first disclosure. Restatements can still appear. [API reference](https://sosovalue.com/developer/docs/reference/v3-financials)."
+        "description": "By default this retrieves quarterly reports without a disclosure cutoff. To filter by first disclosure, set known_as_of to a date covered by your plan and enable it in Params. Restatements can still appear. [API reference](https://sosovalue.com/developer/docs/reference/v3-financials)."
       },
       "response": [],
       "event": [

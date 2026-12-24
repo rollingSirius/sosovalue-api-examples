@@ -1,40 +1,59 @@
-# SoSoValue API & MCP Examples
+# SoSoValue API examples for US stocks, ETFs and crypto
 
-**English** · [简体中文](README.zh-CN.md) · [API reference](https://sosovalue.com/en/developer/docs) · [Get an API key](https://sosovalue.com/en/developer/console/keys)
+**English** · [简体中文](README.zh-CN.md) · [API reference](https://sosovalue.com/developer/docs) · [Field guide](https://github.com/sosovalue-open/.github) · [Get an API key](https://sosovalue.com/developer/console/keys?utm_source=github&utm_medium=referral&utm_campaign=developer_github&utm_content=examples_keys_en)
 
-Track BTC and ETH prices, compare US spot ETF flows, and read recent headlines for each asset. Run a local dashboard with Python or ask an AI client to build a market brief using the Model Context Protocol (MCP).
+Fetch AAPL and NVDA in one request, check SPY holdings or compare US spot Bitcoin ETF flows with IBIT. Use Python or Postman to inspect the data, or connect an AI client through the Model Context Protocol (MCP).
 
-## Choose a tutorial
+## Start with two offline examples
 
-| What you want to do | Start here | What you need |
-| --- | --- | --- |
-| Check US stock quotes, adjusted daily closes, quarterly disclosures, SPY holdings and Bitcoin ETF flows | [Six Python and Postman examples](stocks-and-etfs/README.md) | Python 3.11+ offline, or a personal API key for live requests |
-| Explore prices, ETF flows, and news in a browser | [Build a market monitor](market-monitor/README.md) | Python 3.11+ |
-| Inspect a JSON snapshot or export a Markdown brief | [Export a report](market-monitor/README.md#export-a-report) | Python 3.11+ |
-| Ask an AI client for a brief with dates and source links | [Create a market brief with MCP](market-monitor/MCP-REPORT.md) | An MCP client with OAuth and a SoSoValue API key |
+Download this branch from **Code → Download ZIP**, extract it and open the repository folder in a terminal. Use Python 3.11+ with no extra packages. On Windows, replace `python3` with `py -3`.
 
-## Run the offline demo
-
-Run the monitor with fictional data using only the Python standard library. You can try it without an API key.
-
-```bash
-git clone https://github.com/sosovalue-open/sosovalue-api-examples.git
-cd sosovalue-api-examples/market-monitor
-python3 app.py --demo
+```sh
+python3 stocks-and-etfs/market.py quotes
+python3 stocks-and-etfs/market.py ibit
 ```
 
-Open [the dashboard](http://127.0.0.1:8080/) and compare the two asset cards. The dashboard and exported brief use Simplified Chinese. Open [the JSON snapshot](http://127.0.0.1:8080/snapshot.json) to inspect the underlying fields.
+Both commands use fictional data. Look for these lines in the output.
 
-Look at the final row of the ETF chart. Its flow is missing, so the dashboard shows `—` for both that day and the period total. The [API walkthrough](market-monitor/README.md#read-the-results) explains how to handle missing values.
+```text
+NVDA.US unavailable
+IBIT 2025-05-06 net_inflow=pending
+IBIT 2025-05-05 net_inflow=0 USD
+```
 
-On Windows, use `py -3` in place of `python3`. Press **Ctrl+C** to stop the server.
+The watchlist keeps a missing symbol. The flow example preserves a reported zero while the latest amount is pending.
 
-## Use live data
+**Try one live request.** Run `python3 stocks-and-etfs/market.py quotes --live` and enter your key at the hidden prompt if no local key is configured. This uses one request from your quota. See [key handling and Postman setup](stocks-and-etfs/README.md#try-one-live-request).
 
-- **Open API** · [Set your API key locally](market-monitor/README.md#connect-to-the-open-api) and run the monitor without `--demo`. A fresh BTC and ETH snapshot makes up to seven API requests.
-- **MCP** · Connect your client to `https://mcp.sosovalue.com/mcp` and follow the [authorization steps and sample prompt](market-monitor/MCP-REPORT.md). You can skip the Python setup.
+## Choose a task
 
-Keep your API key out of source files, screenshots, issues, and AI prompts.
+| Task | Example | What to check |
+| --- | --- | --- |
+| Fetch US stock quotes and daily closes | [Python](stocks-and-etfs/README.md) · [Postman collection](stocks-and-etfs/SoSoValue.postman_collection.json) | Missing symbols, overnight trading dates and split adjustments |
+| Align financials to a backtest date | [Run the disclosure notebook](stocks-and-etfs/us-stock-financials-lookahead.ipynb) | Quarter end, first disclosure and subsequent restatements |
+| Check SPY holdings or Bitcoin ETF flows | [Six requests](stocks-and-etfs/README.md) | Holding dates, market totals and single-fund flows |
+| Track BTC, ETH and news | [Build a dashboard](market-monitor/README.md) · [Export a report](market-monitor/README.md#export-a-report) | Coverage, missing observations and caching |
+| Generate a market brief through MCP | [Connect an AI client](market-monitor/MCP-REPORT.md) | OAuth, source links and reporting dates |
+| Review integration code offline | [SoSoValue API skill](https://github.com/sosovalue-open/sosovalue-developer-skills/blob/main/skills/sosovalue-api/SKILL.md) | Authentication, field types and error handling using redacted samples |
+
+## Run the market monitor
+
+From the same repository folder, start the demo and open [the dashboard](http://127.0.0.1:8080/). The dashboard and exported brief use Simplified Chinese.
+
+```sh
+python3 market-monitor/app.py --demo
+```
+
+The [JSON snapshot](http://127.0.0.1:8080/snapshot.json) contains the underlying fields. Press **Ctrl+C** to stop. A [live dashboard refresh](market-monitor/README.md#connect-to-the-open-api) can use up to seven requests. Keep API keys out of source files, prompts and issues.
+
+## Run the tests
+
+```sh
+python3 -m unittest discover -s stocks-and-etfs
+python3 -m unittest discover -s market-monitor
+```
+
+The tests use fictional responses. The monitor suite starts a local server on the loopback interface.
 
 ## In progress
 
