@@ -8,6 +8,7 @@
 
 | 想做什么 | 教程 | 运行条件 |
 | --- | --- | --- |
+| 查询美股批量行情、复权日线、季报、SPY 持仓和比特币 ETF 资金流 | [六个 Python 和 Postman 示例](stocks-and-etfs/README.zh-CN.md) | 离线用 Python 3.11 及以上，实时请求需个人 API Key |
 | 在浏览器中查看行情、ETF 资金流和新闻 | [搭建市场监控面板](market-monitor/README.zh-CN.md) | Python 3.11 及以上 |
 | 查看 JSON 快照或导出 Markdown 简报 | [导出简报](market-monitor/README.zh-CN.md#导出简报) | Python 3.11 及以上 |
 | 让 AI 生成附带日期和来源链接的日报 | [用 MCP 生成市场日报](market-monitor/MCP-REPORT.zh-CN.md) | 支持 OAuth 的 MCP 客户端和个人 API Key |

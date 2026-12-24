@@ -8,6 +8,7 @@ Track BTC and ETH prices, compare US spot ETF flows, and read recent headlines f
 
 | What you want to do | Start here | What you need |
 | --- | --- | --- |
+| Check US stock quotes, adjusted daily closes, quarterly disclosures, SPY holdings and Bitcoin ETF flows | [Six Python and Postman examples](stocks-and-etfs/README.md) | Python 3.11+ offline, or a personal API key for live requests |
 | Explore prices, ETF flows, and news in a browser | [Build a market monitor](market-monitor/README.md) | Python 3.11+ |
 | Inspect a JSON snapshot or export a Markdown brief | [Export a report](market-monitor/README.md#export-a-report) | Python 3.11+ |
 | Ask an AI client for a brief with dates and source links | [Create a market brief with MCP](market-monitor/MCP-REPORT.md) | An MCP client with OAuth and a SoSoValue API key |
