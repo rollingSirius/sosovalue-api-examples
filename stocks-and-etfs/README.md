@@ -21,7 +21,7 @@ python3 -m unittest -v
 
 ### How do I match batch stock quotes to AAPL and NVDA?
 
-[Batch quotes](https://sosovalue.com/developer/docs/reference/v3-batch-quotes?utm_source=github&utm_medium=referral&utm_campaign=stocks_etfs&utm_content=quotes_en) return a map keyed by the exact input references. Request `refs=AAPL.US,NVDA.US`. Iterate over your input list and look up each key in `data.quotes`. An HTTP 200 can include warnings and only part of the watchlist. The demo intentionally omits NVDA.
+[Batch quotes](https://sosovalue.com/developer/docs/reference/v3-batch-quotes) return a map keyed by the exact input references. Request `refs=AAPL.US,NVDA.US`. Iterate over your input list and look up each key in `data.quotes`. An HTTP 200 can include warnings and only part of the watchlist. The demo intentionally omits NVDA.
 
 ```text
 AAPL.US USD last=100.00 overnight=101.00 at=2025-05-07T00:05:00Z
@@ -32,24 +32,24 @@ Preserve `last` separately from `overnight_price` and its own timestamp. Keep mi
 
 ### How can I get split-adjusted daily closes?
 
-The [AAPL candle request](https://sosovalue.com/developer/docs/reference/v3-candles?utm_source=github&utm_medium=referral&utm_campaign=stocks_etfs&utm_content=candles_en) asks for up to five daily bars. With `adjust=back&adjust_scope=split`, cash dividend gaps remain. Sort by `trade_date` before comparing consecutive observations. The demo prints May 5 before May 6 even though the array arrived newest first.
+The [AAPL candle request](https://sosovalue.com/developer/docs/reference/v3-candles) asks for up to five daily bars. With `adjust=back&adjust_scope=split`, cash dividend gaps remain. Sort by `trade_date` before comparing consecutive observations. The demo prints May 5 before May 6 even though the array arrived newest first.
 
 ### Which quarterly statements were available on a research date?
 
-The [income statement request](https://sosovalue.com/developer/docs/reference/v3-financials?utm_source=github&utm_medium=referral&utm_campaign=stocks_etfs&utm_content=financials_en) uses `statement=income`, `period=quarterly` and `known_as_of`. In the demo, a quarter ending March 31 becomes available on May 1. Run again with `--as-of 2025-05-01` to see both quarters. The output shows the period end, report date, date first known and number of available line items.
+The [income statement request](https://sosovalue.com/developer/docs/reference/v3-financials) uses `statement=income`, `period=quarterly` and `known_as_of`. In the demo, a quarter ending March 31 becomes available on May 1. Run again with `--as-of 2025-05-01` to see both quarters. The output shows the period end, report date, date first known and number of available line items.
 
 This filter addresses first disclosure only. Later restatements may appear under the original disclosure date. It cannot reconstruct an exact historical filing vintage. In live mode, omitting the cutoff uses your machine's current date. Use a date within your plan's coverage.
 
 ### What does SPY hold and when was the snapshot taken?
 
-The [SPY holdings request](https://sosovalue.com/developer/docs/reference/v3-holdings?utm_source=github&utm_medium=referral&utm_campaign=stocks_etfs&utm_content=holdings_en) prints up to five records with `held_symbol`, raw `weight` and `as_of`. An unknown weight stays unavailable. The holding date belongs to the observation. This sample cannot establish the full portfolio or historical S&P 500 membership.
+The [SPY holdings request](https://sosovalue.com/developer/docs/reference/v3-holdings) prints up to five records with `held_symbol`, raw `weight` and `as_of`. An unknown weight stays unavailable. The holding date belongs to the observation. This sample cannot establish the full portfolio or historical S&P 500 membership.
 
 ### How do US spot Bitcoin ETF flows differ from IBIT flows?
 
 | Request | Field | Interpretation |
 | --- | --- | --- |
-| [US BTC market](https://sosovalue.com/developer/docs/reference/etf-summary-history?utm_source=github&utm_medium=referral&utm_campaign=stocks_etfs&utm_content=flows_en) | `total_net_inflow` | Net USD flow across the selected market on each trading date. Negative means net outflow. |
-| [IBIT history](https://sosovalue.com/developer/docs/reference/etf-history?utm_source=github&utm_medium=referral&utm_campaign=stocks_etfs&utm_content=ibit_en) | `net_inflow` | One fund. The latest observation can be null pending T+1 settlement. |
+| [US BTC market](https://sosovalue.com/developer/docs/reference/etf-summary-history) | `total_net_inflow` | Net USD flow across the selected market on each trading date. Negative means net outflow. |
+| [IBIT history](https://sosovalue.com/developer/docs/reference/etf-history) | `net_inflow` | One fund. The latest observation can be null pending T+1 settlement. |
 
 The fictional IBIT example keeps the newest null pending and preserves the previous day's reported zero. Older missing amounts are marked unavailable. For a [settled snapshot](https://sosovalue.com/developer/docs/reference/etf-market-snapshot), compare the observation date before combining results.
 
