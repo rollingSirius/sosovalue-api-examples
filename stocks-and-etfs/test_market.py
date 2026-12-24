@@ -31,7 +31,19 @@ class MarketTests(unittest.TestCase):
         aapl, nvda = render("quotes")
         self.assertIn("last=100.00 overnight=101.00", aapl)
         self.assertIn("at=2025-05-07T00:05:00Z", aapl)
+        self.assertIn("overnight_trade_date=2025-05-07", aapl)
         self.assertEqual(nvda, "NVDA.US unavailable")
+
+    def test_overnight_date_is_not_inferred_from_current_session(self):
+        quotes = {"AAPL.US": {"overnight_price": "101", "as_of": "2025-05-08T14:00:00Z",
+                              "overnight_price_at": "2025-05-07T00:05:00Z",
+                              "overnight_trade_date": "2025-05-07"},
+                  "NVDA.US": {"last": "99", "market_status": "OVERNIGHT"}}
+        aapl, nvda = render("quotes", {"quotes": quotes})
+        self.assertIn("overnight_trade_date=2025-05-07", aapl)
+        self.assertNotIn("2025-05-08", aapl)
+        self.assertIn("overnight=unavailable", nvda)
+        self.assertIn("overnight_trade_date=unavailable", nvda)
 
     def test_reversed_quote_map(self):
         a, b = render("quotes", {"quotes": {"NVDA.US": {"last": "2"}, "AAPL.US": {"last": "1"}}})

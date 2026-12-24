@@ -24,11 +24,11 @@ python3 -m unittest -v
 [Batch quotes](https://sosovalue.com/developer/docs/reference/v3-batch-quotes) return a map keyed by the exact input references. Request `refs=AAPL.US,NVDA.US`. Iterate over your input list and look up each key in `data.quotes`. An HTTP 200 can include warnings and only part of the watchlist. The demo intentionally omits NVDA.
 
 ```text
-AAPL.US USD last=100.00 overnight=101.00 at=2025-05-07T00:05:00Z
+AAPL.US USD last=100.00 overnight=101.00 at=2025-05-07T00:05:00Z overnight_trade_date=2025-05-07
 NVDA.US unavailable
 ```
 
-Preserve `last` separately from `overnight_price` and its own timestamp. Keep missing overnight values empty. Check `warnings` before retrying individual unresolved symbols.
+Preserve `last` separately from `overnight_price`. The API may retain an earlier overnight quote. Show its `overnight_price_at` and `overnight_trade_date` together so a reader can see which session it belongs to. A missing overnight price stays unavailable even during an overnight session. Check `warnings` before retrying individual unresolved symbols.
 
 ### How can I get split-adjusted daily closes?
 
@@ -39,6 +39,8 @@ The [AAPL candle request](https://sosovalue.com/developer/docs/reference/v3-cand
 The [income statement request](https://sosovalue.com/developer/docs/reference/v3-financials) uses `statement=income`, `period=quarterly` and `known_as_of`. In the demo, a quarter ending March 31 becomes available on May 1. Run again with `--as-of 2025-05-01` to see both quarters. The output shows the period end, report date, date first known and number of available line items.
 
 This filter addresses first disclosure only. Later restatements may appear under the original disclosure date. It cannot reconstruct an exact historical filing vintage. In live mode, omitting the cutoff uses your machine's current date. Use a date within your plan's coverage.
+
+**At the market open**, a disclosure with only a date may still be hours away. The [four-date Python notebook](us-stock-financials-lookahead.ipynb) uses the previous calendar day as an inclusive cutoff. Run all cells offline in a Python 3 kernel. The same fictional screen matches 4 times using the period end, once using the original disclosure and zero times after a later revision overwrites the original amount.
 
 ### What does SPY hold and when was the snapshot taken?
 

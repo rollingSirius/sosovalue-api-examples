@@ -26,7 +26,7 @@ TASKS = {
 # Synthetic edge cases. Only the fields used below are shown.
 DEMO = {
     "quotes": {"quotes": {"AAPL.US": {"last": "100.00", "currency": "USD",
-                                    "overnight_price": "101.00",
+                                    "overnight_price": "101.00", "overnight_trade_date": "2025-05-07",
                                     "overnight_price_at": "2025-05-07T00:05:00Z"}}},
     "candles": {"candles": [{"trade_date": "2025-05-06", "close": "100.00"},
                             {"trade_date": "2025-05-05", "close": "98.50"}]},
@@ -91,7 +91,8 @@ def rows(task, data, cutoff):
                 continue
             yield (f"{ref} {show(quote.get('currency'))} last={show(quote.get('last'))} "
                    f"overnight={show(quote.get('overnight_price'))} "
-                   f"at={show(quote.get('overnight_price_at'))}")
+                   f"at={show(quote.get('overnight_price_at'))} "
+                   f"overnight_trade_date={show(quote.get('overnight_trade_date'))}")
     elif task == "candles":
         for bar in sorted(data["candles"], key=lambda row: row["trade_date"]):
             yield f"AAPL.US {bar['trade_date']} split-adjusted close={show(bar.get('close'))}"

@@ -24,11 +24,11 @@ python3 -m unittest -v
 [批量报价](https://sosovalue.com/zh/developer/docs/reference/v3-batch-quotes)传入 `refs=AAPL.US,NVDA.US`。按输入代码逐个读取 `data.quotes[ref]`。即使 HTTP 200，也可能仅返回部分标的。示例刻意让英伟达没有报价，便于检查程序会不会把苹果的价格填错位置。
 
 ```text
-AAPL.US USD last=100.00 overnight=101.00 at=2025-05-07T00:05:00Z
+AAPL.US USD last=100.00 overnight=101.00 at=2025-05-07T00:05:00Z overnight_trade_date=2025-05-07
 NVDA.US unavailable
 ```
 
-主报价 `last` 和隔夜价格 `overnight_price` 分开展示。隔夜时间看 `overnight_price_at`。缺少报价时先查 `warnings`，只对需要重试的标的单独处理。
+主报价 `last` 和隔夜价格 `overnight_price` 分开展示。接口可能保留上一次隔夜报价，展示时同时标出时间 `overnight_price_at` 和交易日期 `overnight_trade_date`。即使当前处于隔夜时段，个股也可能没有隔夜报价，此时保留缺失状态。缺少报价时先查 `warnings`，只对需要重试的标的单独处理。
 
 ### 怎样取得仅按拆股等股数变动调整的日线？
 
@@ -39,6 +39,8 @@ NVDA.US unavailable
 [财务报表](https://sosovalue.com/zh/developer/docs/reference/v3-financials)通过 `statement=income`、`period=quarterly` 和 `known_as_of` 筛选季度利润表。虚构示例中，3 月 31 日结束的季度在 5 月 1 日才能看到。把命令改为 `--as-of 2025-05-01`，会比前一天多一份财报。
 
 输出分别展示财务期末、报告日、首次可见日和科目数量。此过滤器只能排除尚未首次披露的期间，后续重述值仍可能出现在原披露日期下，无法还原当时每个版本。实时模式未指定日期时使用本机当天，请选择套餐覆盖的日期。
+
+**如果在开盘时筛选股票**，只有披露日期时无法确定财报是否已在开盘前发布。[四个观察日的 Python 实验](us-stock-financials-lookahead.ipynb)采用保守规则，取前一个自然日作为包含在内的截止日。在 Python 3 内核中离线运行全部单元格，按季度末计算会命中 4 次，按首次披露并保留原值会命中 1 次，原值被后续修订覆盖后会变成 0 次。
 
 ### 怎样查 SPY 成分股、权重和持仓日期？
 
