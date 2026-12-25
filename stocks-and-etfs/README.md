@@ -53,7 +53,7 @@ The [income statement request](https://sosovalue.com/developer/docs/reference/v3
 
 This filter addresses first disclosure only. Later restatements may appear under the original disclosure date. It cannot reconstruct an exact historical filing vintage. In live mode, omitting the cutoff uses your machine's current date. Use a date within your plan's coverage.
 
-**At the market open**, a disclosure with only a date may still be hours away. The [four-date Python notebook](us-stock-financials-lookahead.ipynb) uses the previous calendar day as an inclusive cutoff. Run all cells offline in a Python 3 kernel. The same fictional screen matches 4 times using the period end, once using the original disclosure and zero times after a later revision overwrites the original amount.
+**At the market open**, a disclosure with only a date may still be hours away. The [four-date Python notebook](us-stock-financials-lookahead.ipynb) uses the previous calendar day as an inclusive cutoff. [Open in Colab](https://colab.research.google.com/github/sosovalue-open/sosovalue-api-examples/blob/main/stocks-and-etfs/us-stock-financials-lookahead.ipynb) or run all cells offline in a Python 3 kernel. The same fictional screen matches 4 times using the period end, once using the original disclosure and zero times after a later revision overwrites the original amount.
 
 ### What does SPY hold and when was the snapshot taken?
 
