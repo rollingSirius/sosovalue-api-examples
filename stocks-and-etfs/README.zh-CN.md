@@ -34,6 +34,19 @@ NVDA.US unavailable
 
 [AAPL 日线](https://sosovalue.com/zh/developer/docs/reference/v3-candles)示例传 `interval=1d`、`adjust=back` 和 `adjust_scope=split`，最多取 5 根日线，保留现金分红造成的缺口。按 `trade_date` 升序排列后再计算变化。离线演示会先显示 5 月 5 日，再显示 5 月 6 日。
 
+### 如何把同一组美股日线导入 Backtesting.py 与 Backtrader？
+
+[backtest_data.py](backtest_data.py) 使用虚构行情核对两套回测引擎的输入。这个示例需要额外依赖。进入 `stocks-and-etfs/`，在独立的 Python 3.12 虚拟环境中执行以下命令。
+
+```sh
+python -m pip install pandas==2.2.3 backtesting==0.6.6 backtrader==1.9.78.123
+python backtest_data.py
+```
+
+脚本排除 5 月 9 日未定稿的日线。两套引擎读到的 2025 年 5 月 5 日至 8 日共四个交易日，以及每一天的开、高、低、收、成交量应完全一致。这里只校验数据导入，无需密钥或券商账户。
+
+处理自己单一标的的日线响应时，将解码后的 `data` 对象传给 `daily_frame(data)`。函数按交易所的 `trade_date` 排序，保留复权后的非整数成交量。索引只表示交易日期，不能据此还原实际开盘时间、逐笔成交或订单簿。未定稿的日线待确认后重新获取。比较不同来源前先核对复权方式。
+
 ### 怎样判断研究日当天能看到哪份美股季报？
 
 [财务报表](https://sosovalue.com/zh/developer/docs/reference/v3-financials)通过 `statement=income`、`period=quarterly` 和 `known_as_of` 筛选季度利润表。虚构示例中，3 月 31 日结束的季度在 5 月 1 日才能看到。把命令改为 `--as-of 2025-05-01`，会比前一天多一份财报。

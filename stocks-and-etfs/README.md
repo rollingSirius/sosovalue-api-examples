@@ -34,6 +34,19 @@ Preserve `last` separately from `overnight_price`. The API may retain an earlier
 
 The [AAPL candle request](https://sosovalue.com/developer/docs/reference/v3-candles) asks for up to five daily bars. With `adjust=back&adjust_scope=split`, cash dividend gaps remain. Sort by `trade_date` before comparing consecutive observations. The demo prints May 5 before May 6 even though the array arrived newest first.
 
+### How can I load the same daily prices into Backtesting.py and Backtrader?
+
+[backtest_data.py](backtest_data.py) runs an optional import check with fictional US equity bars. From `stocks-and-etfs/`, use a separate Python 3.12 virtual environment and run the following commands.
+
+```sh
+python -m pip install pandas==2.2.3 backtesting==0.6.6 backtrader==1.9.78.123
+python backtest_data.py
+```
+
+The script drops the provisional May 9 bar. Both engines should report matching dates and OHLCV values for the four sessions from May 5 to May 8, 2025. No API key or brokerage account is involved. This checks data import only.
+
+For your own single-instrument daily response, pass the decoded `data` object to `daily_frame(data)`. It indexes rows by the exchange's `trade_date`, sorts them and preserves fractional volume. The timestamp is a session label. Daily bars cannot reproduce the opening time, individual trades or order book. Re-fetch provisional bars after finalization. Confirm the adjustment settings before comparing different feeds.
+
 ### Which quarterly statements were available on a research date?
 
 The [income statement request](https://sosovalue.com/developer/docs/reference/v3-financials) uses `statement=income`, `period=quarterly` and `known_as_of`. In the demo, a quarter ending March 31 becomes available on May 1. Run again with `--as-of 2025-05-01` to see both quarters. The output shows the period end, report date, date first known and number of available line items.
