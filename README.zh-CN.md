@@ -31,6 +31,7 @@ IBIT 2025-05-05 net_inflow=0 USD
 | --- | --- | --- |
 | 查询美股报价和日线 | [Python](stocks-and-etfs/README.zh-CN.md) · [Postman 集合](stocks-and-etfs/SoSoValue.postman_collection.json) | 缺失报价、隔夜交易日、拆股复权 |
 | 核对 Backtesting.py 与 Backtrader 的输入 | [比较日线](stocks-and-etfs/README.zh-CN.md#如何把同一组美股日线导入-backtestingpy-与-backtrader) | 交易日期、非整数成交量和未定稿日线 |
+| 用 bt 和 ffn 回测美股和 ETF | [安装日收盘价数据源（英文）](bt-ffn/README.md) | 不含结束日的日期区间、共同交易日和未定稿收盘价 |
 | 在回测中使用季报 | [财报披露实验](stocks-and-etfs/us-stock-financials-lookahead.ipynb) | 期末日期、首次披露和后续修订 |
 | 查询 SPY 持仓或比特币 ETF 资金流 | [六条请求](stocks-and-etfs/README.zh-CN.md) | 持仓日期、市场合计、单只基金流量 |
 | 跟踪 BTC、ETH 行情和新闻 | [本地监控面板](market-monitor/README.zh-CN.md) · [导出简报](market-monitor/README.zh-CN.md#导出简报) | 覆盖范围、缺失值和缓存 |

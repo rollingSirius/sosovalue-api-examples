@@ -31,6 +31,7 @@ The watchlist keeps a missing symbol. The flow example preserves a reported zero
 | --- | --- | --- |
 | Fetch US stock quotes and daily closes | [Python](stocks-and-etfs/README.md) · [Postman collection](stocks-and-etfs/SoSoValue.postman_collection.json) | Missing symbols, overnight trading dates and split adjustments |
 | Check Backtesting.py and Backtrader inputs | [Compare daily bars](stocks-and-etfs/README.md#how-can-i-load-the-same-daily-prices-into-backtestingpy-and-backtrader) | Session dates, fractional volume and preliminary bars |
+| Run a stock and ETF backtest with bt and ffn | [Install the daily close provider](bt-ffn/README.md) | Exclusive end dates, common trading sessions and provisional closes |
 | Align financials to a backtest date | [Run the disclosure notebook](stocks-and-etfs/us-stock-financials-lookahead.ipynb) | Quarter end, first disclosure and subsequent restatements |
 | Check SPY holdings or Bitcoin ETF flows | [Six requests](stocks-and-etfs/README.md) | Holding dates, market totals and single-fund flows |
 | Track BTC, ETH and news | [Build a dashboard](market-monitor/README.md) · [Export a report](market-monitor/README.md#export-a-report) | Coverage, missing observations and caching |

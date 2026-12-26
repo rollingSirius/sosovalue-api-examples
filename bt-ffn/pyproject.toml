@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sosovalue-ffn-example"
+version = "0.1.0"
+description = "Finalized US stock and ETF closes for ffn and bt"
+requires-python = ">=3.10"
+dependencies = ["ffn>=1.4.1", "pandas>=2"]
+
+[project.optional-dependencies]
+backtest = ["bt>=1.4.1"]
+
+[project.entry-points."ffn.providers"]
+sosovalue = "sosovalue_ffn:download"
+
+[tool.setuptools]
+py-modules = ["sosovalue_ffn"]
